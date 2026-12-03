@@ -12,4 +12,4 @@ Tu repositorio es público: la URL se la das al instructor; compartirla con tus 
 | Nombre completo | Selene Magali Lozano Huitzil |
 | Usuario de GitHub | SeleneLozano |
 | URL de mi repositorio | https://github.com/SeleneLozano/smlh-taller-java |
-| Fecha | _____ |
+| Fecha | 01 de diciembre de 2026 |

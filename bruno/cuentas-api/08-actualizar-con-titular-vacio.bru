@@ -1,0 +1,21 @@
+meta {
+  name: 08 Actualizar con titular vacío
+  type: http
+  seq: 8
+}
+
+put {
+  url: {{baseUrl}}/cuentas/1
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "titular": "  "
+  }
+}

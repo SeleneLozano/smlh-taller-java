@@ -1,0 +1,21 @@
+meta {
+  name: 07 Actualizar titular
+  type: http
+  seq: 7
+}
+
+put {
+  url: {{baseUrl}}/cuentas/1
+  body: json
+  auth: none
+}
+
+headers {
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "titular": "Ana María López"
+  }
+}

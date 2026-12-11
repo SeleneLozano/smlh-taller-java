@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Configuration;
 import mx.taller.cuentas.exception.mapper.RecursoNoEncontradoExceptionMapper;
 import mx.taller.cuentas.exception.mapper.ReglaNegocioExceptionMapper;
 import mx.taller.cuentas.resource.CuentaResource;
+import mx.taller.cuentas.resource.BeneficiarioResource;
 
 @Configuration
 public class JerseyConfig {
@@ -16,6 +17,7 @@ public class JerseyConfig {
     public ResourceConfig resourceConfig() {
         ResourceConfig config = new ResourceConfig();
         config.register(CuentaResource.class);
+        config.register(BeneficiarioResource.class);
         config.register(RecursoNoEncontradoExceptionMapper.class);
         config.register(ReglaNegocioExceptionMapper.class);
         return config;

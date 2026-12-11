@@ -7,6 +7,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.never;
+import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -108,5 +110,22 @@ class BeneficiarioServiceImplTest {
         beneficiarioService.eliminar(1L);
 
         verify(beneficiarioRepository).deleteById(1L);
+    }
+
+    @Test
+    void actualizarInexistenteNoGuarda() {
+        when(beneficiarioRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(BeneficiarioNoEncontradoException.class,
+                () -> beneficiarioService.actualizar(99L, "Papa", "9876543210"));
+        verify(beneficiarioRepository, never()).save(any(Beneficiario.class));
+    }
+
+    @Test
+    void eliminarInexistenteNoBorra() {
+        when(beneficiarioRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(BeneficiarioNoEncontradoException.class, () -> beneficiarioService.eliminar(99L));
+        verify(beneficiarioRepository, never()).deleteById(anyLong());
     }
 }

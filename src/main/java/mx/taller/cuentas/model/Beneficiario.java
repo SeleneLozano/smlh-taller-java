@@ -35,7 +35,13 @@ public class Beneficiario {
         this.activo = true;
     }
 
-    private static void validarNumeroCuentaDestino(String numeroCuentaDestino) {
+    public void actualizar(String alias, String numeroCuentaDestino) {
+        validarNumeroCuentaDestino(numeroCuentaDestino);
+        this.alias = alias;
+        this.numeroCuentaDestino = numeroCuentaDestino;
+    }
+
+    public static void validarNumeroCuentaDestino(String numeroCuentaDestino) {
         if (numeroCuentaDestino == null || !numeroCuentaDestino.matches("\\d{10}")) {
             throw new DatoInvalidoException("El número de cuenta destino debe tener exactamente 10 dígitos");
         }

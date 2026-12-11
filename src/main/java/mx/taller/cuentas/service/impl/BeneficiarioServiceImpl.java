@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 
+import mx.taller.cuentas.exception.BeneficiarioNoEncontradoException;
 import mx.taller.cuentas.model.Beneficiario;
 import mx.taller.cuentas.repository.BeneficiarioRepository;
 import mx.taller.cuentas.service.BeneficiarioService;
@@ -19,26 +20,32 @@ public class BeneficiarioServiceImpl implements BeneficiarioService {
 
     @Override
     public Beneficiario crear(String alias, String numeroCuentaDestino) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Beneficiario beneficiario = new Beneficiario(alias, numeroCuentaDestino);
+        return beneficiarioRepository.save(beneficiario);
     }
 
     @Override
     public Beneficiario buscarPorId(Long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return beneficiarioRepository.findById(id)
+                .orElseThrow(() -> new BeneficiarioNoEncontradoException(id));
     }
 
     @Override
     public List<Beneficiario> listar() {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        return beneficiarioRepository.findAll();
     }
 
     @Override
     public Beneficiario actualizar(Long id, String alias, String numeroCuentaDestino) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        Beneficiario.validarNumeroCuentaDestino(numeroCuentaDestino);
+        Beneficiario beneficiario = buscarPorId(id);
+        beneficiario.actualizar(alias, numeroCuentaDestino);
+        return beneficiarioRepository.save(beneficiario);
     }
 
     @Override
     public void eliminar(Long id) {
-        throw new UnsupportedOperationException("Pendiente de implementar");
+        buscarPorId(id);
+        beneficiarioRepository.deleteById(id);
     }
 }

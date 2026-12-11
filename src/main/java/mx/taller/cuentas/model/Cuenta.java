@@ -47,7 +47,6 @@ public class Cuenta {
         this.estatus = EstatusCuenta.ACTIVA;
     }
 
-    /** Lo asigna la capa de persistencia al guardar (el repositorio, desde el módulo 6); vale null hasta entonces. */
     public void setId(Long id) {
         this.id = id;
     }
@@ -91,4 +90,5 @@ public class Cuenta {
             throw new DatoInvalidoException("El titular es obligatorio");
         }
     }
+
 }

@@ -15,7 +15,7 @@ import mx.taller.cuentas.exception.DatoInvalidoException;
 @Getter
 @Entity
 @Table(name = "beneficiario")
-public class Beneficiarios {
+public class Beneficiario {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -28,7 +28,7 @@ public class Beneficiarios {
 
     private boolean activo;
 
-    public Beneficiarios(String alias, String numeroCuentaDestino) {
+    public Beneficiario(String alias, String numeroCuentaDestino) {
         validarNumeroCuentaDestino(numeroCuentaDestino);
         this.alias = alias;
         this.numeroCuentaDestino = numeroCuentaDestino;
